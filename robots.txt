@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# TODO domínio: confirmar a URL final ao publicar e atualizar a linha abaixo
+Sitemap: https://bayclinic.alquimia-digital.workers.dev/sitemap.xml
