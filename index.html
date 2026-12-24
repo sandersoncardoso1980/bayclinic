@@ -73,7 +73,8 @@ nav a:hover::after{right:0}
   box-shadow:0 12px 28px -12px rgb(var(--shadow)/.55);transition:transform .25s var(--ease),background .25s}
 .wa-btn:hover{background:#252e55;transform:translateY(-1px)}
 .wa-btn svg{width:17px;height:17px;fill:#7ee2a8;flex:none}
-@media(max-width:860px){nav{display:none}.brand{gap:9px}.brand img{width:34px}.brand .bt b{font-size:13px;letter-spacing:.24em}.brand .bt span{font-size:7.5px;letter-spacing:.24em}.wa-btn{margin-left:auto;padding:0 15px;font-size:11px;letter-spacing:.12em;min-height:44px;gap:7px}.wa-btn svg{width:15px;height:15px}header{gap:10px;padding:12px 16px}}
+@media(max-width:860px){nav{display:none}.brand{gap:9px;flex:none}.brand img{width:34px}.brand .bt b{font-size:13.5px;letter-spacing:.22em;white-space:nowrap}.brand .bt span{display:block;font-size:7.5px;letter-spacing:.26em;white-space:nowrap;margin-top:3px}.wa-btn{margin-left:auto;padding:0 16px;font-size:11px;letter-spacing:.1em;min-height:44px;gap:7px;white-space:nowrap;flex:none}.wa-btn svg{width:15px;height:15px}header{gap:10px;padding:12px 16px}}
+@media(max-width:380px){.brand{gap:8px}.brand img{width:30px}.brand .bt b{font-size:12px;letter-spacing:.16em}.brand .bt span{font-size:6.5px;letter-spacing:.18em}.wa-btn{padding:0 12px;font-size:10px;letter-spacing:.07em;gap:6px}.wa-btn svg{width:14px;height:14px}header{gap:8px;padding:10px 14px}}
 
 /* ---------- Hero: filme da clínica (canvas, scrub nos dois sentidos) ---------- */
 .film{position:relative;height:340vh}
@@ -131,23 +132,30 @@ body.ready .film-ctas{opacity:1;transform:none}
 @keyframes hint{0%{transform:scaleY(0)}55%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
 @media(max-width:760px){
   .film{height:300vh}
-  .film-sticky{display:flex;flex-direction:column;background:linear-gradient(180deg,#fbf6ec,#f3ead9)}
+  .film-sticky{display:block;background:#f3ead9}
   .film-backdrop{display:none}
-  .film-backdrop-m{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 26%;transition:opacity .8s var(--ease)}
-  .film-stage{position:relative;flex:1 1 auto;min-height:0;display:flex;align-items:flex-start;justify-content:center;padding-top:74px;container-type:size}
-  /* Quadro inteiro sempre: largura E altura cabem no palco, na proporção exata
-     dos quadros (704/1248) — sem crop de cabeça, queixo ou laterais do rosto */
-  #filmCanvas{position:relative;inset:auto;height:100%;width:auto;max-width:100%;aspect-ratio:704/1248;border-radius:0 0 18px 18px;box-shadow:0 22px 44px -30px rgb(var(--shadow)/.4);
-    width:min(100cqw,56.4103cqh);height:min(177.2727cqw,100cqh)}
-  .film-veil{display:none}
-  .film-copy{position:relative;left:auto;bottom:auto;flex:none;max-width:none;min-height:322px;border:0;border-radius:0;box-shadow:none;padding:24px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));background:linear-gradient(180deg,rgba(255,250,243,.4),rgba(255,250,243,.84) 44%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
-  .film-copy .kicker{font-size:10.5px;margin-bottom:10px}
-  .film-copy h1{font-size:clamp(32px,9vw,38px);max-width:16ch}
-  .film-sub{margin-top:12px;font-size:14.5px;line-height:1.55;max-width:40ch}
-  .film-ctas{margin-top:18px;gap:10px;flex-wrap:nowrap}
-  .film-ctas .btn{min-height:48px;padding:0 18px;font-size:11px;letter-spacing:.13em;white-space:nowrap}
-  .film-band{left:0;right:0;bottom:0;max-width:none;min-height:322px;border:0;border-radius:0;box-shadow:none;background:linear-gradient(180deg,rgba(255,250,243,.4),rgba(255,250,243,.84) 44%);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);padding:34px 22px calc(26px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;justify-content:flex-start}
-  .film-band b{font-size:clamp(30px,8.6vw,38px)}
+  /* Filme de lado a lado, tela cheia: poster e canvas cobrem todo o sticky,
+     sem moldura creme nas laterais. O enquadramento (JS) ancora a cabeça
+     abaixo do header e o rosto inteiro em todos os quadros. */
+  .film-backdrop-m{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 10%;transition:opacity .8s var(--ease)}
+  .film-stage{position:absolute;inset:0}
+  #filmCanvas{position:absolute;inset:0;width:100%;height:100%;border-radius:0;box-shadow:none}
+  /* Véu creme que dissolve a parte inferior do filme: o texto mora nele,
+     abaixo do rosto, sem card duro e sem sobrepor a Dra. */
+  .film-veil{display:block;background:linear-gradient(180deg,rgba(255,250,243,.5),transparent 17%,transparent 40%,rgba(255,250,243,.58) 57%,rgba(255,250,243,.88) 71%,rgba(255,250,243,.97) 86%)}
+  .film-copy{position:absolute;left:0;right:0;bottom:0;max-width:none;min-height:0;border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px 22px calc(20px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .film-copy .kicker{font-size:10.5px;letter-spacing:.28em;margin-bottom:9px;white-space:nowrap}
+  .film-copy h1{font-size:clamp(33px,9.2vw,38px);line-height:1.06;max-width:none}
+  .film-sub{margin-top:11px;font-size:14.5px;line-height:1.55;max-width:42ch}
+  .film-ctas{margin-top:17px;gap:10px;flex-direction:column;flex-wrap:nowrap;align-items:stretch}
+  .film-ctas .btn{width:100%;min-height:52px;padding:0 20px;font-size:12px;letter-spacing:.16em;white-space:nowrap;justify-content:center}
+  .film-band{left:0;right:0;bottom:0;max-width:none;min-height:0;border:0;border-radius:0;box-shadow:none;background:none;backdrop-filter:none;-webkit-backdrop-filter:none;padding:20px 22px calc(24px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));display:flex;flex-direction:column;justify-content:flex-end}
+  .film-band b{font-size:clamp(30px,8.6vw,36px);line-height:1.1}
+  .film-band span{font-size:10px;letter-spacing:.24em;line-height:1.7;margin-top:12px}
+  .film-band .dra-name{margin-top:18px;gap:12px}
+  .film-band .dra-name img{width:48px;height:48px}
+  .film-band .dra-name div b{font-size:22px}
+  .film-band .dra-name div span{font-size:9px;letter-spacing:.2em;margin-top:3px}
   .scroll-hint{display:none}
 }
 /* Telas intermediárias: o painel de vidro encolhe para nunca encostar no rosto */
@@ -157,9 +165,12 @@ body.ready .film-ctas{opacity:1;transform:none}
   .film-band b{font-size:clamp(28px,4.2vw,46px)}
 }
 @media(max-width:760px) and (max-height:700px){
-  .film-copy,.film-band{min-height:286px}
-  .film-copy h1{font-size:32px}
+  .film-copy{padding-top:14px}
+  .film-copy h1{font-size:31px}
   .film-sub{display:none}
+  .film-ctas{margin-top:14px}
+  .film-ctas .btn{min-height:50px}
+  .film-band b{font-size:28px}
 }
 
 /* ---------- Seções ---------- */
@@ -362,6 +373,92 @@ footer{background:var(--ink);color:rgba(244,236,221,.8);padding:64px clamp(20px,
 .foot a{border-bottom:1px solid rgba(201,169,78,.6);padding:4px 0;display:inline-block;min-height:32px}
 .foot .disc{width:100%;border-top:1px solid rgba(244,236,221,.16);padding-top:24px;font-size:12.5px;color:rgba(244,236,221,.55);line-height:1.7}
 
+
+/* ---------- Mobile: respiro, leitura e toques em todas as seções ---------- */
+@media(max-width:760px){
+  section{padding:64px 20px}
+  h2{font-size:clamp(31px,8.8vw,38px);line-height:1.12;margin-top:14px}
+  .label{font-size:10px;letter-spacing:.24em;gap:10px;line-height:1.6}
+  .label.in::before{width:24px}
+  .lead{font-size:15.5px;line-height:1.65;margin-top:16px}
+  .btn{min-height:52px;padding:0 20px;font-size:12px;letter-spacing:.14em;justify-content:center;text-align:center;line-height:1.35}
+  #splash img{width:min(260px,72vw)}
+  /* Manifesto + números */
+  .manifesto{border-radius:28px 28px 0 0;margin-top:-28px}
+  .manifesto .scene-veil{background:linear-gradient(180deg,rgba(255,250,243,.5),rgba(253,238,217,.8))}
+  .manifesto-panel{padding:24px 20px;border-radius:22px}
+  .manifesto .stats{margin-top:18px;padding:6px 18px 14px;border-radius:22px}
+  .stat{padding:18px 14px 16px 0}
+  .stat:nth-child(odd){border-right:1px solid rgba(27,35,64,.1)}
+  .stat:nth-child(even){padding-left:14px;padding-right:0}
+  .stat b{font-size:31px}
+  .stat span{font-size:10px;letter-spacing:.16em;line-height:1.55;margin-top:7px}
+  /* Cena larga + tratamentos */
+  .wide-band{height:300px;margin-top:36px}
+  .wide-caption{left:16px;right:16px;bottom:16px;padding:16px 18px;border-radius:18px}
+  .wide-caption b{font-size:21px}
+  .wide-caption span{font-size:9.5px;letter-spacing:.22em;line-height:1.6}
+  #tratamentos .scene-veil{background:linear-gradient(180deg,rgba(255,250,243,.92),rgba(255,250,243,.8) 55%,var(--cream))!important}
+  .treat-grid{margin-top:36px;gap:24px}
+  .treat-media{border-radius:22px}
+  .treat-media img{aspect-ratio:4/3.4}
+  .treat{padding:20px 18px;gap:6px 14px;border-radius:20px}
+  .treat:hover{transform:none}
+  .treat h3{font-size:23px}
+  .treat p{font-size:14.5px;line-height:1.6}
+  .treat button{width:48px;height:48px}
+  /* Como funciona */
+  .how .scene-veil{background:linear-gradient(180deg,rgba(19,24,48,.9),rgba(19,24,48,.84))}
+  .how-butterfly{width:260px;right:-90px;top:-20px}
+  .steps{margin-top:40px;gap:16px}
+  .step{padding:24px 22px 26px;border-radius:22px}
+  .step:hover{transform:none}
+  .step h3{font-size:25px;margin:10px 0}
+  .step p{font-size:15px;line-height:1.65}
+  /* Dra. Luciana */
+  .dra-scene{padding-top:400px}
+  .dra-scene .scene-bg{height:480px}
+  .dra-scene .scene-veil{height:480px}
+  .dra-panel{padding:24px 20px;border-radius:22px}
+  .quote{margin-top:26px;padding-left:16px}
+  .quote p{font-size:20px;line-height:1.45}
+  .quote cite{font-size:10px;letter-spacing:.2em;line-height:1.7}
+  .dra-panel .dra-card{margin-top:26px;padding:16px;gap:12px;border-radius:18px}
+  .dra-card img{width:54px;height:54px;flex:none}
+  .dra-card b{font-size:20px}
+  .dra-card span{font-size:9px;letter-spacing:.16em;line-height:1.6;display:block;margin-top:3px}
+  /* Onde estamos */
+  .place-head{padding:24px 20px;border-radius:22px}
+  .place-grid{margin-top:28px;gap:16px}
+  .place-card{padding:24px 22px;border-radius:22px}
+  .place-card:hover{transform:none}
+  .place-card p{font-size:15.5px;line-height:1.7}
+  .place-card a{min-height:48px;margin-top:12px}
+  .hours li{font-size:14.5px;gap:10px;padding:8px 0}
+  /* FAQ */
+  .faq-media{border-radius:22px}
+  .faq-list{margin-top:30px;gap:10px}
+  details{padding:2px 18px;border-radius:18px}
+  summary{min-height:56px;font-size:20px;line-height:1.25;gap:14px;padding:12px 0}
+  details p{padding:0 0 22px;font-size:15px;line-height:1.7}
+  /* Formulário final */
+  .final .scene-veil{background:linear-gradient(180deg,rgba(251,227,203,.84),rgba(255,250,243,.7))}
+  .final-butterfly{width:240px;left:-90px;bottom:-30px}
+  .final-copy{padding:24px 20px;border-radius:22px}
+  .final .logo-big{width:min(260px,72vw);margin-bottom:24px}
+  form{padding:24px 20px;border-radius:24px}
+  form h3{font-size:27px}
+  form .fp{font-size:14px;margin-bottom:22px}
+  .field input,.field select,.field textarea{min-height:52px}
+  form .btn{min-height:54px;width:100%}
+  /* Rodapé */
+  footer{padding:48px 20px calc(36px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)))}
+  .foot{gap:26px}
+  .foot img{width:160px}
+  .foot p{font-size:13.5px}
+  .foot a{min-height:44px;display:inline-flex;align-items:center}
+}
+
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001s!important;transition-duration:.001s!important}
@@ -375,7 +472,7 @@ footer{background:var(--ink);color:rgba(244,236,221,.8);padding:64px clamp(20px,
   .film{height:auto}.film-sticky{position:relative;height:100svh}
   /* Sem filme, o poster vira o hero: nítido e com a cabeça abaixo do header */
   .film-backdrop{opacity:1;object-position:center top;padding-top:84px}
-  .film-backdrop-m{opacity:1;object-fit:contain;object-position:center top;padding-top:74px}
+  .film-backdrop-m{opacity:1;object-fit:cover;object-position:50% 10%;padding-top:0}
 }
 </style>
 </head>
@@ -718,11 +815,12 @@ footer{background:var(--ink);color:rgba(244,236,221,.8);padding:64px clamp(20px,
   var isMobile = window.matchMedia("(max-width: 760px)").matches;
   var TOTAL = 120;
   /* Filme em sprite sheets WebP (20 quadros/folha, 6 folhas por aparelho):
-     desktop 4x5 células de 1248x704; mobile 5x4 células de 704x1248 */
+     desktop 4x5 células de 1248x704; mobile 5x4 células de 704x1248.
+     Quadros = recortes de uma única foto boca fechada: sem movimento de lábios. */
   var FW = isMobile ? 704 : 1248, FH = isMobile ? 1248 : 704;
   var COLS = isMobile ? 5 : 4, PER = 20, SHEETS = 6;
   var spriteSrc = function(s){
-    return "assets/" + (isMobile ? "filme-m" : "filme") + "/sprite-" + (s + 1) + ".webp";
+    return "assets/" + (isMobile ? "filme-m" : "filme") + "/sprite-" + (s + 1) + ".webp?v=2";
   };
 
   /* Splash: preload real de todos os quadros do filme (conjunto do aparelho) */
@@ -790,14 +888,8 @@ footer{background:var(--ink);color:rgba(244,236,221,.8);padding:64px clamp(20px,
 
   function resizeCanvas(){
     if (isMobile){
-      /* Quadro inteiro no palco, na proporção exata dos quadros (704/1248),
-         dimensionado por JS — sem depender de unidades de contêiner */
-      var stage = canvas.parentElement;
-      var availW = stage.clientWidth;
-      var availH = Math.max(120, stage.clientHeight - 74); /* padding-top do palco */
-      var fitW = Math.min(availW, availH * 704 / 1248);
-      canvas.style.width = fitW + "px";
-      canvas.style.height = (fitW * 1248 / 704) + "px";
+      /* Canvas tela cheia via CSS (inset:0); aqui só o bitmap é dimensionado */
+      canvas.style.width = ""; canvas.style.height = "";
     } else {
       headerSafe = header.offsetHeight + 10; /* cabeça sempre abaixo do header */
       panelEdge = Math.max(copy.offsetLeft + copy.offsetWidth,
@@ -811,24 +903,30 @@ footer{background:var(--ink);color:rgba(244,236,221,.8);padding:64px clamp(20px,
     }
     drawFrame(true);
   }
-  /* Enquadramento seguro do rosto, ancorado nas medidas reais dos quadros:
-     topo da cabeça entre 7,8% (início) e 13,2% (fim) da altura; rosto entre
-     ~61% e ~51% da largura conforme a câmera entra. O desenho garante, em
-     qualquer proporção de tela: cabeça abaixo do header, rosto inteiro à
+  /* Os quadros são recortes de uma única foto (boca fechada, expressão
+     serena): só a câmera se aproxima, sem movimento de lábios nem de gesto.
+     Enquadramento seguro do rosto, ancorado nas medidas reais dos quadros:
+     topo da cabeça entre 6,9% (início) e 11,9% (fim) da altura; cabelo/rosto
+     entre ~58% e ~53% da largura conforme a câmera entra. O desenho garante,
+     em qualquer proporção de tela: cabeça abaixo do header, rosto inteiro à
      direita do painel de vidro e sem encostar na borda direita — o excedente
      corta embaixo (balcão/pés) ou vira passe-partout, nunca o rosto.
-     No mobile o quadro é desenhado inteiro (contain): nada é cortado. */
-  function coverRect(p){
+     No mobile o filme cobre a tela toda (cover ancorado na cabeça). */
+  function coverRect(img, p){
     var cw = canvas.clientWidth, ch = canvas.clientHeight;
     var dpr = canvas.width / (cw || canvas.width);
-    var iw = FW, ih = FH, s, w, h, x, y;
+    var iw = img.naturalWidth, ih = img.naturalHeight, s, w, h, x, y;
     if (isMobile){
-      s = Math.min(cw / iw, ch / ih);
+      /* Largura cheia de lado a lado (cover): o excedente corta nas laterais
+         da cena e no chão — nunca o rosto. Cabeça ancorada abaixo do header:
+         topo da cabeça medido entre ~16% (início) e ~11% (fim) da altura. */
+      s = Math.max(cw / iw, ch / ih) * 1.015;
       w = iw * s; h = ih * s;
-      x = (cw - w) / 2; y = (ch - h) / 2;
+      x = (cw - w) / 2;
+      y = Math.max(ch - h, Math.min(14, 78 - 0.08 * h));
     } else {
-      var headTop = 0.07 + 0.05 * p;          /* conservador vs. medido */
-      var faceL = 0.60 - 0.095 * p, faceR = 0.675;
+      var headTop = 0.069 + 0.05 * p;         /* medido nos quadros novos */
+      var faceL = 0.576 - 0.043 * p, faceR = 0.664 + 0.02 * p;
       s = Math.max(cw / iw, ch / ih) * (0.99 - 0.02 * p); /* respiro mínimo: filme grande e nítido */
       var maxW = (cw - 18 - panelEdge) / (faceR - faceL);
       if (iw * s > maxW) s = maxW / iw;       /* encolhe até o rosto caber */
@@ -848,7 +946,7 @@ footer{background:var(--ink);color:rgba(244,236,221,.8);padding:64px clamp(20px,
     var img = sprites[Math.floor(idx / PER)], cell = idx % PER;
     if (!img || !img.naturalWidth) return false;
     var p = TOTAL > 1 ? current / (TOTAL - 1) : 0;
-    var r = coverRect(p);
+    var r = coverRect({ naturalWidth: FW, naturalHeight: FH }, p);
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     ctx.save();
     if (!isMobile && ctx.roundRect){
@@ -873,10 +971,10 @@ footer{background:var(--ink);color:rgba(244,236,221,.8);padding:64px clamp(20px,
     return true;
   }
   function renderFilm(p){
-    veil.style.opacity = 0.8 + 0.2 * p;
+    veil.style.opacity = isMobile ? 1 : 0.8 + 0.2 * p;
     var tOut = ease(range(p, 0.42, 0.66));
     copy.style.opacity = 1 - tOut;
-    copy.style.transform = "translateY(" + (-(isMobile ? 34 : 90) * p) + "px)";
+    copy.style.transform = "translateY(" + (-(isMobile ? 24 : 90) * p) + "px)";
     copy.style.pointerEvents = tOut > 0.6 ? "none" : "";
     var tBand = ease(range(p, 0.6, 0.84));
     band.style.opacity = tBand;
